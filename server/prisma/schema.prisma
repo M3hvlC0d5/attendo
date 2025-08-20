@@ -1,0 +1,63 @@
+generator client {
+	provider = "prisma-client-js"
+}
+
+datasource db {
+	provider = "postgresql"
+	url      = env("DATABASE_URL")
+}
+
+model Admin {
+	id        String   @id @default(cuid())
+	email     String   @unique
+	password  String
+	role      Role     @default(ADMIN)
+	createdAt DateTime @default(now())
+	updatedAt DateTime @updatedAt
+}
+
+enum Role {
+	ADMIN
+	SUPERADMIN
+}
+
+model Event {
+	id          String       @id @default(cuid())
+	name        String
+	startDate   DateTime
+	sessionCount Int
+	participants Participant[]
+	sessions    Session[]
+	createdAt   DateTime     @default(now())
+	updatedAt   DateTime     @updatedAt
+}
+
+model Participant {
+	id        String   @id @default(cuid())
+	name      String
+	email     String
+	event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+	eventId   String
+	attendance Attendance[]
+	@@unique([email, eventId])
+}
+
+model Session {
+	id        String   @id @default(cuid())
+	index     Int
+	date      DateTime
+	event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+	eventId   String
+	attendance Attendance[]
+	@@unique([eventId, index])
+}
+
+model Attendance {
+	id            String       @id @default(cuid())
+	participant   Participant  @relation(fields: [participantId], references: [id], onDelete: Cascade)
+	participantId String
+	session       Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+	sessionId     String
+	checkedInAt   DateTime     @default(now())
+	@@unique([participantId, sessionId])
+}

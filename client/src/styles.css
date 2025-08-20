@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--brand-green: #28a745;
+}
+
+.btn {
+	@apply px-4 py-2 rounded-md font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary {
+	@apply bg-[var(--brand-green)] text-white hover:opacity-90;
+}
+.btn-outline {
+	@apply border border-[var(--brand-green)] text-[var(--brand-green)] hover:bg-[var(--brand-green)] hover:text-white;
+}
+.card {
+	@apply bg-white border border-gray-200 rounded-lg shadow-sm;
+}
+.input {
+	@apply border border-gray-300 rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[var(--brand-green)];
+}
+.label {
+	@apply text-sm font-medium text-gray-700;
+}
+.table {
+	@apply w-full text-left border-collapse;
+}
+.th, .td {
+	@apply border-b border-gray-200 px-3 py-2;
+}
